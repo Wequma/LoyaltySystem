@@ -37,5 +37,14 @@ public class LoyaltyAccount
             Level = LoyaltyLevel.Bronze;
     }
 
+    public bool RedeemPoints(int pointsToRedeem)
+    {
+        if (pointsToRedeem <= 0 || pointsToRedeem > Points)
+            return false;
+
+        Points -= pointsToRedeem;
+        UpdateLevel();
+        return true;
+    }
 
 }

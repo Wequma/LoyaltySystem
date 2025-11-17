@@ -11,6 +11,7 @@ public class LoyaltyAccountTests
 
         Assert.Equal(LoyaltyLevel.Bronze, account.Level);
     }
+
     [Fact]
     public void AddPurchase_WhenCalled_ShouldIncreasePointsBasedOnLevel()
     {
@@ -19,5 +20,31 @@ public class LoyaltyAccountTests
         account.AddPurchase(100);
 
         Assert.Equal(100, account.Points);
+    }
+
+    [Fact]
+    public void AddPurchase_WhenPointsReachThreshold_ShouldPromoteToSilverAndGold()
+    {
+        var account = new LoyaltyAccount();
+
+        account.AddPurchase(1000);
+
+        Assert.Equal(LoyaltyLevel.Silver, account.Level);
+
+        account.AddPurchase(4000);
+
+        Assert.Equal(LoyaltyLevel.Gold, account.Level);
+    }
+
+    [Fact]
+    public void RedeemPoints_WhenEnoughPoints_ShouldDecreaseBalance()
+    {
+        var account = new LoyaltyAccount();
+
+        account.AddPurchase(2000);
+
+        account.RedeemPoints(500);
+
+        Assert.Equal(1500, account.Points);
     }
 }

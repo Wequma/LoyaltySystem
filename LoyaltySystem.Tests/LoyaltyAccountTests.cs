@@ -1,10 +1,14 @@
 namespace LoyaltySystem.Tests;
 
-public class UnitTest1
+public class LoyaltyAccountTests
 {
     [Fact]
-    public void Test1()
+    public void Constructor_NewAccountCreated_ShouldStartWithZeroPointsAndBronzeLevel()
     {
+        var account = new LoyaltyAccount();
 
+        Assert.Equal(0, account.Points);
+
+        Assert.Equal(LoyaltyLevel.Bronze, account.Level);
     }
 }

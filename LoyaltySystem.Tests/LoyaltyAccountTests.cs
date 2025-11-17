@@ -11,4 +11,13 @@ public class LoyaltyAccountTests
 
         Assert.Equal(LoyaltyLevel.Bronze, account.Level);
     }
+    [Fact]
+    public void AddPurchase_WhenCalled_ShouldIncreasePointsBasedOnLevel()
+    {
+        var account = new LoyaltyAccount();
+
+        account.AddPurchase(100);
+
+        Assert.Equal(100, account.Points);
+    }
 }

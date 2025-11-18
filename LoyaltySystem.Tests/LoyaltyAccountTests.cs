@@ -47,4 +47,16 @@ public class LoyaltyAccountTests
 
         Assert.Equal(1500, account.Points);
     }
+
+    [Fact]
+    public void RedeemPoints_WhenPointsLessZeroAndMoreThanCurrenetPoints_ShouldReturnFalse()
+    {
+        var account = new LoyaltyAccount();
+
+        bool resultZero = account.RedeemPoints(0);
+        Assert.False(resultZero);
+
+        bool resultNegative = account.RedeemPoints(-50);
+        Assert.False(resultNegative);
+    }
 }

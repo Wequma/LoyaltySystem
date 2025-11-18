@@ -7,6 +7,9 @@ public class LoyaltyAccount
 
     private const int SilverThreshold = 1000;
     private const int GoldThreshold = 5000;
+    private const decimal BronzeMultiplier = 1m;
+    private const decimal SilverMultiplier = 1.5m;
+    private const decimal GoldMultiplier = 2m;
 
     public LoyaltyAccount()
     {
@@ -18,9 +21,9 @@ public class LoyaltyAccount
     {
         decimal multiplier = Level switch
         {
-            LoyaltyLevel.Bronze => 1m,
-            LoyaltyLevel.Silver => 1.5m,
-            LoyaltyLevel.Gold => 2m,
+            LoyaltyLevel.Bronze => BronzeMultiplier,
+            LoyaltyLevel.Silver => SilverMultiplier,
+            LoyaltyLevel.Gold => GoldMultiplier,
             _ => throw new InvalidOperationException($"Unknown level of loyalty")
         };
 

@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "LoyaltyService": {
+      "commandName": "Project"
+    },
+    "Docker": {
+      "commandName": "Docker"
+    }
+  }
+}
